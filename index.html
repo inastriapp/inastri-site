@@ -17,6 +17,13 @@
       </nav>
     </header>
 
+    <div id="email-confirmed" class="card success" hidden>
+      <p><strong>Your email is confirmed.</strong> Go back to the inAstri app and sign in.</p>
+    </div>
+    <div id="email-link-error" class="card error" hidden>
+      <p><strong>This link is no longer valid.</strong> It may have expired or already been used. Open the inAstri app and try signing in – if your email is not confirmed yet, sign up again to get a new link.</p>
+    </div>
+
     <h1>Meet people the stars agree with.</h1>
     <p class="lead">
       inAstri is a dating app for adults (18+) that matches people through astrology.
@@ -38,5 +45,21 @@
       © inAstri · <a href="mailto:admin@inastri.online">admin@inastri.online</a>
     </footer>
   </main>
+  <script>
+    // Supabase sends email-confirmation links back here with the result in the
+    // URL fragment. Show a friendly notice, then strip the fragment so the
+    // one-time tokens don't stay in the address bar or browser history.
+    (function () {
+      var hash = window.location.hash.replace(/^#/, '');
+      if (!hash) return;
+      var params = new URLSearchParams(hash);
+      var id = null;
+      if (params.get('error') || params.get('error_code')) id = 'email-link-error';
+      else if (params.get('access_token') || params.get('type') === 'signup') id = 'email-confirmed';
+      if (!id) return;
+      document.getElementById(id).hidden = false;
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    })();
+  </script>
 </body>
 </html>
