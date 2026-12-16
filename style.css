@@ -1,4 +1,5 @@
-/* inAstri public pages – colours from the app theme (theme/tokens.ts). */
+/* inAstri public pages – values mirror the app theme (theme/tokens.ts).
+   Keep these variables in sync when the app tokens change. */
 @font-face {
   font-family: "Plus Jakarta Sans";
   src: url("/fonts/PlusJakartaSans_400Regular.ttf") format("truetype");
@@ -19,19 +20,67 @@
 }
 
 :root {
-  --bg: #0D0B1A;
-  --bg-light: #151229;
-  --surface: rgba(255, 255, 255, 0.08);
-  --border: rgba(255, 255, 255, 0.15);
+  /* colors.background / galaxyOverlay (near-black field + plum overlay) */
+  --bg: #110e16;
+  --bg-overlay: rgba(36, 10, 52, 0.55);
+
+  /* materials.panel / colors.cardBorderAccent (glass cards) */
+  --glass: rgba(67, 35, 89, 0.24);
+  --glass-border: rgba(127, 48, 229, 0.35);
+  --glass-inset: inset 0 -16px 28px rgba(127, 48, 229, 0.10), 0 10px 28px rgba(8, 4, 14, 0.28);
+  /* materials.chip (small pills, nav) */
+  --chip: rgba(42, 25, 51, 0.38);
+  --chip-rim: rgba(255, 255, 255, 0.16);
+  /* colors.surfaceBorder */
+  --border: rgba(255, 255, 255, 0.12);
+
+  /* colors.textPrimary / textSecondary */
   --text: #FFFFFF;
-  --text-2: rgba(255, 255, 255, 0.7);
-  --primary: #E8792B;
-  --primary-light: #F5A623;
-  --pink: #D4548A;
-  --violet: #8B5CF6;
-  --logo-violet: #906EE3;
+  --text-2: rgba(255, 255, 255, 0.72);
+
+  /* colors.primary / primaryLight / primaryDark / primaryMuted */
+  --primary: #FF8D28;
+  --primary-light: #FFB066;
+  --primary-dark: #E07012;
+
+  /* colors.tabActivePill */
+  --active-pill: #603445;
+
+  /* colors.logoGradientStart / logoGradientEnd */
+  --logo-violet: #7F30E5;
   --logo-gold: #FFCE6C;
-  --gradient: linear-gradient(90deg, var(--primary), var(--pink), var(--violet));
+
+  /* colors.atmosphereCool / atmosphereWarm */
+  --atmosphere-cool: rgba(127, 48, 229, 0.28);
+  --atmosphere-warm: rgba(255, 141, 40, 0.20);
+
+  /* colors.galaxyStarViolet / Purple / Indigo, starCool / starWarm */
+  --star-violet: rgba(168, 85, 247, 0.85);
+  --star-purple: rgba(124, 58, 237, 0.8);
+  --star-indigo: rgba(99, 102, 241, 0.8);
+  --star-cool: rgba(247, 245, 255, 0.75);
+  --star-warm: rgba(255, 232, 204, 0.7);
+
+  /* borderRadius.lg / xl / full */
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* layout.buttonHeight */
+  --button-height: 52px;
+
+  /* colors.glassEdgeGlow / glassEdge (GlassFill.web ring) */
+  --glass-edge-glow: #A54DB0;
+  --glass-edge: #5112A7;
+  /* materials.bar (tab bar frost) / colors.tabBarShadow */
+  --bar: rgba(67, 35, 89, 0.24);
+  --bar-shadow: rgba(8, 4, 16, 0.28);
+
+  /* animation.duration.fast / slow / verySlow */
+  --dur-fast: 150ms;
+  --dur-slow: 500ms;
+  --dur-very-slow: 800ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { box-sizing: border-box; }
@@ -43,19 +92,22 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  /* Deep space gradient + nebula glow orbs, like the app's CosmicBackground. */
+  /* Near-black field with violet light on top and a warm glow at the bottom,
+     like the app's galaxy backdrop and CosmicBackground atmosphere. */
   background:
-    radial-gradient(circle at 92% 6%, rgba(232, 121, 43, 0.16), transparent 32%),
-    radial-gradient(circle at 4% 96%, rgba(139, 92, 246, 0.16), transparent 38%),
-    radial-gradient(circle at 35% 22%, rgba(139, 92, 246, 0.08), transparent 30%),
-    linear-gradient(180deg, var(--bg), var(--bg-light) 50%, var(--bg));
+    radial-gradient(120% 60% at 50% -10%, var(--atmosphere-cool), transparent 60%),
+    radial-gradient(90% 45% at 50% 115%, var(--atmosphere-warm), transparent 60%),
+    radial-gradient(60% 40% at 8% 70%, var(--bg-overlay), transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, #150f1c 50%, var(--bg) 100%);
   background-attachment: fixed;
   color: var(--text);
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  line-height: 1.6;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Static star field. */
+/* Static star field: violet/indigo galaxy stars plus a few cool and warm whites. */
 body::before {
   content: "";
   position: fixed;
@@ -63,16 +115,52 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(1px 1px at 28% 72%, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(2px 2px at 46% 34%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(1px 1px at 63% 12%, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(1.5px 1.5px at 78% 58%, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(1px 1px at 88% 84%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(2px 2px at 8% 52%, rgba(255, 255, 255, 0.4), transparent),
-    radial-gradient(1px 1px at 55% 90%, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(1.5px 1.5px at 94% 28%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(1px 1px at 36% 6%, rgba(255, 255, 255, 0.7), transparent);
+    radial-gradient(1.5px 1.5px at 12% 18%, var(--star-cool), transparent),
+    radial-gradient(1px 1px at 28% 72%, var(--star-violet), transparent),
+    radial-gradient(2px 2px at 46% 34%, var(--star-purple), transparent),
+    radial-gradient(1px 1px at 63% 12%, var(--star-cool), transparent),
+    radial-gradient(1.5px 1.5px at 78% 58%, var(--star-indigo), transparent),
+    radial-gradient(1px 1px at 88% 84%, var(--star-warm), transparent),
+    radial-gradient(2px 2px at 8% 52%, var(--star-violet), transparent),
+    radial-gradient(1px 1px at 55% 90%, var(--star-cool), transparent),
+    radial-gradient(1.5px 1.5px at 94% 28%, var(--star-purple), transparent),
+    radial-gradient(1px 1px at 36% 6%, var(--star-cool), transparent),
+    radial-gradient(1px 1px at 20% 40%, var(--star-indigo), transparent),
+    radial-gradient(1.5px 1.5px at 70% 78%, var(--star-cool), transparent),
+    radial-gradient(1px 1px at 4% 88%, var(--star-warm), transparent),
+    radial-gradient(1px 1px at 84% 4%, var(--star-violet), transparent);
+}
+
+/* Animated WebGL star field from /galaxy.js (the app's web backdrop). It is
+   opaque, so it replaces the CSS field and static stars above. Without WebGL
+   the script adds nothing and the CSS background stays. */
+canvas.galaxy {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+html.has-galaxy body::before { display: none; }
+
+/* GlassFill.web ring: a 1px radial edge, glassEdgeGlow at the bottom to
+   glassEdge. A padded gradient box with its centre masked out. */
+.card::after,
+nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(125% 95% at 50% 120%, var(--glass-edge-glow) 0%, var(--glass-edge) 68%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
 }
 
 main {
@@ -91,12 +179,14 @@ header.site {
   margin-bottom: 40px;
 }
 
+/* Logo mark + wordmark. The wordmark is one flex item, so "inAstri" has no gap. */
 header.site a.brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   font-size: 1.5rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--text);
   text-decoration: none;
 }
@@ -108,67 +198,111 @@ header.site a.brand::before {
   background: url("/logo-mark.svg") center / contain no-repeat;
 }
 
-header.site a.brand span {
+header.site a.brand .wordmark { white-space: nowrap; }
+
+header.site a.brand .wordmark span {
   background: linear-gradient(90deg, var(--logo-violet), var(--logo-gold));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+/* Nav: a small glass capsule, like the app's floating tab bar. */
+nav {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  background: var(--bar);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 24px var(--bar-shadow);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+}
+
 nav a {
   color: var(--text-2);
   text-decoration: none;
-  margin-left: 16px;
+  padding: 8px 14px;
+  border-radius: 12px;
   font-size: 0.95rem;
   font-weight: 600;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 
-nav a:hover, nav a[aria-current="page"] { color: var(--primary-light); }
+nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+nav a[aria-current="page"] { color: var(--text); background: var(--active-pill); }
 
-h1 { font-size: 2.1rem; line-height: 1.25; margin: 0 0 12px; font-weight: 700; }
+h1 {
+  font-size: 2.1rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+  font-weight: 700;
+}
 h2 {
   font-size: 1.3rem;
-  margin: 36px 0 8px;
+  line-height: 1.3;
+  margin: 40px 0 8px;
   font-weight: 700;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  width: fit-content;
+  color: var(--primary-light);
 }
-h3 { font-size: 1.05rem; margin: 24px 0 4px; font-weight: 600; }
+h3 { font-size: 1.05rem; margin: 24px 0 4px; font-weight: 600; color: var(--text); }
 
 p, li { color: var(--text-2); }
 strong { color: var(--text); font-weight: 600; }
 
-a { color: var(--primary-light); }
+a { color: var(--primary); text-underline-offset: 2px; }
+a:hover { color: var(--primary-light); }
 
-.lead { font-size: 1.1rem; }
+.lead { font-size: 1.125rem; }
 
+/* Glass card: materials.panel fill with the violet Home-card border. */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  position: relative;
+  background: var(--glass);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-inset);
+  -webkit-backdrop-filter: blur(8px) saturate(1.35);
+  backdrop-filter: blur(8px) saturate(1.35);
   padding: 20px 24px;
   margin: 20px 0;
 }
 
-.card.success { border-color: rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.12); }
-.card.error { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.12); }
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
 
+.card.success { background: rgba(34, 197, 94, 0.12); }
+.card.error { background: rgba(239, 68, 68, 0.12); }
+.card.success::after { background: rgba(34, 197, 94, 0.5); }
+.card.error::after { background: rgba(239, 68, 68, 0.5); }
+
+/* Filled GradientButton: primary -> primaryDark, radius xl, height 52. */
 .button {
-  display: inline-block;
-  background: var(--gradient);
-  color: #FFFFFF;
-  font-weight: 600;
-  padding: 12px 24px;
-  border-radius: 999px;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-height);
+  padding: 0 32px;
   margin: 8px 8px 0 0;
-  box-shadow: 0 6px 20px rgba(212, 84, 138, 0.25);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(90deg, var(--primary), var(--primary), var(--primary-dark));
+  color: #FFFFFF;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 12px rgba(12, 6, 18, 0.22);
+  transition: filter var(--dur-fast) ease, transform var(--dur-fast) ease, opacity var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 
-.button:hover { filter: brightness(1.08); }
+.button:hover { color: #FFFFFF; filter: brightness(1.06); box-shadow: 0 8px 22px rgba(255, 141, 40, 0.28); }
+.button:active { transform: scale(0.97); opacity: 0.85; }
+
+a:focus-visible, .button:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 3px;
+}
 
 ol li, ul li { margin: 4px 0; }
 
@@ -181,9 +315,43 @@ footer {
 }
 
 footer a { color: var(--text-2); }
+footer a:hover { color: var(--text); }
 
 @media (max-width: 520px) {
-  header.site { flex-direction: column; align-items: flex-start; }
-  nav a { margin: 0 16px 0 0; }
+  main { padding: 24px 18px 56px; }
+  header.site { flex-direction: column; align-items: flex-start; margin-bottom: 32px; }
   h1 { font-size: 1.7rem; }
+  .card { padding: 18px 20px; }
+  .button { width: 100%; margin-right: 0; }
+}
+
+/* Entrance: the header drops in, then each block of the page fades up in
+   turn (animation.duration.slow / verySlow, easeOut). Motion only. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header.site { animation: drop var(--dur-slow) var(--ease-out) both; }
+  main > :not(header):not(script) {
+    animation: rise var(--dur-very-slow) var(--ease-out) both;
+    animation-delay: 160ms;
+  }
+  main > :nth-child(3) { animation-delay: 220ms; }
+  main > :nth-child(4) { animation-delay: 280ms; }
+  main > :nth-child(5) { animation-delay: 340ms; }
+  main > :nth-child(6) { animation-delay: 400ms; }
+  main > :nth-child(7) { animation-delay: 460ms; }
+  main > :nth-child(8) { animation-delay: 520ms; }
+  main > :nth-child(n+9) { animation-delay: 560ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, nav a { transition: none; }
+  .button:active { transform: none; }
 }
