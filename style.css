@@ -254,6 +254,7 @@ p, li { color: var(--text-2); }
 strong { color: var(--text); font-weight: 600; }
 
 a { color: var(--primary); text-underline-offset: 2px; }
+p a { overflow-wrap: anywhere; } /* long document links on phones */
 a:hover { color: var(--primary-light); }
 
 .lead { font-size: 1.125rem; }
